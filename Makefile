@@ -1,9 +1,13 @@
 # Para compilar y ejecutar el proyecto: make
 
-SRCS := main.cpp saludo.cpp
+SRCS := main.cpp menu/menu.cpp
 
-all: $(SRCS)
+all: build run
+
+build: $(SRCS)
 	@g++ $^ -o a.out
+
+run:
 	@./a.out
 
-.PHONY: all
+.PHONY: all build run
