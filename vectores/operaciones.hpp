@@ -1,0 +1,26 @@
+#ifndef OPERACIONES_VECTORES_HPP
+#define OPERACIONES_VECTORES_HPP
+
+#include <iostream>
+#include <cstdlib>
+
+#define MODO_PRUEBAS_ACTIVADO 1
+#define SEMILLA_RANDOM_PRUEBA 1
+#define SET_RANDOM_SEED() do {MODO_PRUEBAS_ACTIVADO ? srand(SEMILLA_RANDOM_PRUEBA) : srand(time(0)); } while (0)
+#define TAMAGNO_MAXIMO_VECTOR 100
+typedef int t_mio;
+
+using namespace std;
+
+struct DataVector {     // Vale para inicializar_vector, generar_vector
+    t_mio* vector;
+    int tamagno_logico;
+    t_mio valor_vacio;
+    t_mio valor_maximo;
+};
+
+void inicializar_vector(DataVector& data_vector, int cantidad_repeticiones, t_mio valor_inicializacion);
+void generar_vector(DataVector& data_vector);
+void mostrar_vector(t_mio vector[], int tamagno_logico);
+
+#endif

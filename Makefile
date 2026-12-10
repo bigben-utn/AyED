@@ -1,6 +1,6 @@
 # Para compilar y ejecutar el proyecto: make
 
-SRCS := main.cpp menu/menu.cpp
+SRCS := main.cpp menu/menu.cpp vectores/operaciones.cpp
 
 all: build run
 
