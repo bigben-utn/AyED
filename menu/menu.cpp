@@ -1,43 +1,43 @@
 #include "menu.hpp"
 
-#define STR_SIZE 15
-
-void mostrarOpciones(char opciones[][STR_SIZE], int cantidad_opciones) {
+void mostrarOpciones(char titulos_opciones[][STR_SIZE], int cantidad_opciones) {
     for (int i=0; i < cantidad_opciones; i++) {
-        cout << ('a' + (char)i) << ": " << opciones[i] << endl;
+        cout << (char)('a' + (char)i) << ": " << titulos_opciones[i] << endl;
     }
 
     cout << endl;
 }
 
-char leerOpcion() {
-    const int cantidad_opciones = 3;
-    char opciones[cantidad_opciones][STR_SIZE] = {"Opcion A", "Opcion B", "Opcion C"};
-
-    mostrarOpciones(opciones, cantidad_opciones);
+int leerOpcion(char titulos_opciones[][STR_SIZE], int cantidad_opciones) {
+    mostrarOpciones(titulos_opciones, cantidad_opciones);
     
     char caracter_leido;
     do {
         caracter_leido = getch();
+        if (caracter_leido == 27) {
+            return -1;
+        }
     } while (caracter_leido < 'a' || caracter_leido > 'a' + (char)cantidad_opciones);
 
-    return caracter_leido;
+    return (int)(caracter_leido - 'a');
 }
 
-void gestionarOpciones() {
-    char opcion = leerOpcion();
-    switch (opcion) {
-        case 'a':
-        case 'A':
-            cout << "Presionaste A";
-            break;
-        case 'b':
-        case 'B':
-            cout << "Presionaste B";
-            break;
-        case 'c':
-        case 'C':
-            cout << "Presionaste C";
-            break;
+void gestionarOpciones(Opcion opciones[], int cantidad_opciones) {
+    char titulos_opciones[cantidad_opciones][STR_SIZE];
+    for (int i=0; i < cantidad_opciones; i++) {
+        strcpy(titulos_opciones[i], opciones[i].rotulo);
+    }
+
+    int indice_opcion;
+    while (true) {
+        system("cls");
+        indice_opcion = leerOpcion(titulos_opciones, cantidad_opciones);
+        if (indice_opcion == -1)
+            return;
+
+        opciones[indice_opcion].callback();
+
+        cout << "Presioná cualquier letra para seguir interactuando con el menú" << endl;
+        getch();
     }
 }
