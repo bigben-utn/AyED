@@ -31,7 +31,7 @@ int efectuarBusquedaBinaria(t_mio vector[], int tamagno_logico, t_mio valor_busc
 
 void ordenarPorBurbuja(t_mio vector[], int tamagno_logico);
 
-bool criterioCreciente(t_mio elementoAComparar, t_mio elementoAInsertar);
-int insertarOrdenado(t_mio vector[], int& tamagno_logico, t_mio elemento, bool (*criterio)(t_mio, t_mio));
+int criterioCreciente(t_mio elementoAComparar, t_mio elementoAInsertar);
+int insertarOrdenado(t_mio vector[], int& tamagno_logico, t_mio elemento, int (*criterio)(t_mio, t_mio));
 
 #endif

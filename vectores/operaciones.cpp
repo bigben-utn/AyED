@@ -85,34 +85,22 @@ void ordenarPorBurbuja(t_mio vector[], int tamagno_logico) {
 
 // - - -
 
-bool criterioCreciente(t_mio elementoAComparar, t_mio elementoAInsertar) { return elementoAComparar > elementoAInsertar; }
+int criterioCreciente(t_mio elementoAComparar, t_mio elementoAInsertar) { return elementoAComparar > elementoAInsertar ? 1 : 0; }
 
 
-int insertarOrdenado(t_mio vector[], int& tamagno_logico, t_mio elemento, bool (*criterio)(t_mio, t_mio)) {
-    int index;
+int insertarOrdenado(t_mio vector[], int& tamagno_logico, t_mio elemento, int (*criterio)(t_mio, t_mio)) {
+    int index = -1;
 
-    if (TAMAGNO_MAXIMO_VECTOR < tamagno_logico + 1) {
-        index = -1;
-    } else {
+    if (TAMAGNO_MAXIMO_VECTOR >= tamagno_logico + 1) {
         index = 0;
-        bool dispuesto = false;
-        while (index < tamagno_logico && dispuesto == false) {
-            if (criterio(vector[index], elemento)) {
-                dispuesto = true;
-            } else {
-                index++;
-            }
+        while (index < tamagno_logico && !criterio(vector[index], elemento)) {
+            index++;
         }
 
-        t_mio aux_1 = elemento;
-        t_mio aux_2 = elemento;     // Para caso que el elemento esté dispuesto para ser el último elemento del arreglo según el ordenamiento
-        for (int j=index; j<tamagno_logico; j++) {
-            aux_2 = vector[j];
-            vector[j] = aux_1;
-            aux_1 = aux_2;
+        for (int j=tamagno_logico; j>index; j--) {
+            vector[j] = vector[j-1];
         }
-        vector[tamagno_logico] = aux_2;
-
+        vector[index] = elemento;
         tamagno_logico++;
     }
 
