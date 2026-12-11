@@ -18,3 +18,11 @@ Métodos de Ordenamiento:
     - Burbujeo Optimizado: Con un doble bucle exacto recorre el vector sucesivas veces...
         Tras cada iteración del macro-bucle se asegura la presencia de el número más alto analizado, en el extremo modificado en la iteración
         Es optimizado porque en cada iteración, dada la garantía mencionada, no se vuelven a analizar los números más altos ya analizados anteriormente y ordenados a nivel global (o sea, con un ordenamiento que coincide con el estado final del vector ordenado).
+
+Patrones Algorítmicos (operaciones básicas) sobre Arreglos:
+    - Patrones de Búsqueda:
+        1. Busqueda Secuencial
+        2. Busqueda Binaria (PRE: Vector ordenado)
+        3. Busqueda Directa (A diferencia de las anteriores, busca un elemento a partir de un índice)
+    - Patrones de Ordenamiento
+        1. Ordenamiento por Burbujeo

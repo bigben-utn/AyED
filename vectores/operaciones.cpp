@@ -1,9 +1,19 @@
 #include "operaciones.hpp"
 
-void inicializarVector(DataVector& data_vector, int cantidad_repeticiones, t_mio valor_inicializacion) {
-    for (int i=0; i<cantidad_repeticiones; i++, (*data_vector.tamagno_logico)++) {
-        data_vector.vector[i] = valor_inicializacion;
+int inicializarVector(DataVector& data_vector, int cantidad_repeticiones, t_mio valor_inicializacion) {
+    int error = 0;
+
+    if ( cantidad_repeticiones < TAMAGNO_MAXIMO_VECTOR ) {
+        error = 1;
+    } else {
+        for (int i=0; i<cantidad_repeticiones; i++) {
+            data_vector.vector[i] = valor_inicializacion;
+        }
+    
+        *data_vector.tamagno_logico = cantidad_repeticiones;
     }
+
+    return error; 
 }
 
 void generarVector(DataVector& data_vector) {
@@ -24,35 +34,41 @@ void mostrarVector(t_mio vector[], int tamagno_logico) {
 
 // - - -
 
-int efectuarBusquedaSecuencial(t_mio vector[], int tamagno_logico, int valor_buscado) {
-    for (int i=0; i<tamagno_logico; i++) {
+int efectuarBusquedaSecuencial(t_mio vector[], int tamagno_logico, t_mio valor_buscado) {
+    bool encontrado = false;
+
+    int i=0;
+    while (i < tamagno_logico && !encontrado) {
         if (vector[i] == valor_buscado)
-            return i;
+            encontrado = true;
+        else
+            i++;
     }
 
-    return -1;
+    return encontrado ? i : -1;
 }
 
-int efectuarBusquedaBinaria(t_mio vector[], int tamagno_logico, int valor_buscado) {
+int efectuarBusquedaBinaria(t_mio vector[], int tamagno_logico, t_mio valor_buscado) {
     // indices
     int primero = 0;
     int ultimo = tamagno_logico - 1;
     int central = 0;
+    bool encontrado = false;
     // - - -
 
-    while (primero <= ultimo) {
+    while (primero <= ultimo && !encontrado) {
         central = (primero + ultimo) / 2;
         
         if (vector[central] == valor_buscado) {
-            break;
+            encontrado = true;
         } else if (vector[central] < valor_buscado) {
             primero = central + 1;
-        } else if (vector[central] > valor_buscado) {
+        } else {                        // Evita realizar una evaluación redundante. Adicionalmente cierra el análisis de caso completo
             ultimo = central - 1;
         }
     }
 
-    return -1;
+    return encontrado ? central : -1;
 }
 
 void ordenarPorBurbuja(t_mio vector[], int tamagno_logico) {

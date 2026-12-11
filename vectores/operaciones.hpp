@@ -22,12 +22,12 @@ struct DataVector {     // Vale para inicializar_vector, generar_vector
 
 // Primitivas: Funciones que implementan operaciones básicas para trabajar con los vectores
 
-void inicializarVector(DataVector& data_vector, int cantidad_repeticiones, t_mio valor_inicializacion);
+int inicializarVector(DataVector& data_vector, int cantidad_repeticiones, t_mio valor_inicializacion);
 void generarVector(DataVector& data_vector);
 void mostrarVector(t_mio vector[], int tamagno_logico);
 
-int efectuarBusquedaSecuencial(t_mio vector[], int tamagno_logico, int valor_buscado);
-int efectuarBusquedaBinaria(t_mio vector[], int tamagno_logico, int valor_buscado);
+int efectuarBusquedaSecuencial(t_mio vector[], int tamagno_logico, t_mio valor_buscado);
+int efectuarBusquedaBinaria(t_mio vector[], int tamagno_logico, t_mio valor_buscado);
 
 void ordenarPorBurbuja(t_mio vector[], int tamagno_logico);
 
