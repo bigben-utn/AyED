@@ -24,10 +24,32 @@ void mostrarVector(t_mio vector[], int tamagno_logico) {
 
 // - - -
 
-int buscarSecuencialmente(t_mio vector[], int tamagno_logico, int valorBuscado) {
+int efectuarBusquedaSecuencial(t_mio vector[], int tamagno_logico, int valor_buscado) {
     for (int i=0; i<tamagno_logico; i++) {
-        if (vector[i] == valorBuscado)
+        if (vector[i] == valor_buscado)
             return i;
+    }
+
+    return -1;
+}
+
+int efectuarBusquedaBinaria(t_mio vector[], int tamagno_logico, int valor_buscado) {
+    // indices
+    int primero = 0;
+    int ultimo = tamagno_logico - 1;
+    int central = 0;
+    // - - -
+
+    while (primero <= ultimo) {
+        central = (primero + ultimo) / 2;
+        
+        if (vector[central] == valor_buscado) {
+            break;
+        } else if (vector[central] < valor_buscado) {
+            primero = central + 1;
+        } else if (vector[central] > valor_buscado) {
+            ultimo = central - 1;
+        }
     }
 
     return -1;
