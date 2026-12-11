@@ -3,7 +3,7 @@
 int inicializarVector(DataVector& data_vector, int cantidad_repeticiones, t_mio valor_inicializacion) {
     int error = 0;
 
-    if ( cantidad_repeticiones < TAMAGNO_MAXIMO_VECTOR ) {
+    if ( cantidad_repeticiones > TAMAGNO_MAXIMO_VECTOR ) {
         error = 1;
     } else {
         for (int i=0; i<cantidad_repeticiones; i++) {
@@ -81,4 +81,40 @@ void ordenarPorBurbuja(t_mio vector[], int tamagno_logico) {
             }
         }
     }
+}
+
+// - - -
+
+bool criterioCreciente(t_mio elementoAComparar, t_mio elementoAInsertar) { return elementoAComparar > elementoAInsertar; }
+
+
+int insertarOrdenado(t_mio vector[], int& tamagno_logico, t_mio elemento, bool (*criterio)(t_mio, t_mio)) {
+    int index;
+
+    if (TAMAGNO_MAXIMO_VECTOR < tamagno_logico + 1) {
+        index = -1;
+    } else {
+        index = 0;
+        bool dispuesto = false;
+        while (index < tamagno_logico && dispuesto == false) {
+            if (criterio(vector[index], elemento)) {
+                dispuesto = true;
+            } else {
+                index++;
+            }
+        }
+
+        t_mio aux_1 = elemento;
+        t_mio aux_2 = elemento;     // Para caso que el elemento esté dispuesto para ser el último elemento del arreglo según el ordenamiento
+        for (int j=index; j<tamagno_logico; j++) {
+            aux_2 = vector[j];
+            vector[j] = aux_1;
+            aux_1 = aux_2;
+        }
+        vector[tamagno_logico] = aux_2;
+
+        tamagno_logico++;
+    }
+
+    return index;
 }
