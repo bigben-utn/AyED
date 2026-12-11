@@ -20,8 +20,10 @@ struct DataVector {     // Vale para inicializar_vector, generar_vector
     t_mio valor_maximo;
 };
 
-void inicializar_vector(DataVector& data_vector, int cantidad_repeticiones, t_mio valor_inicializacion);
-void generar_vector(DataVector& data_vector);
-void mostrar_vector(t_mio vector[], int tamagno_logico);
+void inicializarVector(DataVector& data_vector, int cantidad_repeticiones, t_mio valor_inicializacion);
+void generarVector(DataVector& data_vector);
+void mostrarVector(t_mio vector[], int tamagno_logico);
+
+int buscarSecuencialmente(t_mio vector[], int tamagno_logico, int valor_buscado);
 
 #endif
