@@ -32,3 +32,15 @@ int buscarSecuencialmente(t_mio vector[], int tamagno_logico, int valorBuscado) 
 
     return -1;
 }
+
+void ordenarPorBurbuja(t_mio vector[], int tamagno_logico) {
+    for (int i=0; i<tamagno_logico; i++) {
+        for (int j=0; j<tamagno_logico - 1 - i; j++) {
+            if (vector[j] > vector[j+1]) {
+                t_mio aux = vector[j];
+                vector[j] = vector[j+1];
+                vector[j+1] = aux;
+            }
+        }
+    }
+}

@@ -25,5 +25,6 @@ void generarVector(DataVector& data_vector);
 void mostrarVector(t_mio vector[], int tamagno_logico);
 
 int buscarSecuencialmente(t_mio vector[], int tamagno_logico, int valor_buscado);
+void ordenarPorBurbuja(t_mio vector[], int tamagno_logico);
 
 #endif
