@@ -7,6 +7,9 @@ all: build run
 build: $(SRCS)
 	@g++ $^ -o a.out
 
+debug: $(SRCS)
+	@g++ -g $^ -o a.out
+
 run:
 	@./a.out
 

@@ -1,6 +1,7 @@
 #ifndef OPERACIONES_VECTORES_HPP
 #define OPERACIONES_VECTORES_HPP
 
+#include "../globals.hpp"
 #include <iostream>
 #include <cstdlib>
 
@@ -14,7 +15,7 @@ using namespace std;
 
 struct DataVector {     // Vale para inicializar_vector, generar_vector
     t_mio* vector;
-    int tamagno_logico;
+    int* tamagno_logico;
     t_mio valor_vacio;
     t_mio valor_maximo;
 };

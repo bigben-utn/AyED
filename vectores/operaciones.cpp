@@ -1,7 +1,7 @@
 #include "operaciones.hpp"
 
 void inicializar_vector(DataVector& data_vector, int cantidad_repeticiones, t_mio valor_inicializacion) {
-    for (int i=0; i<cantidad_repeticiones; i++, data_vector.tamagno_logico++) {
+    for (int i=0; i<cantidad_repeticiones; i++, (*data_vector.tamagno_logico)++) {
         data_vector.vector[i] = valor_inicializacion;
     }
 }
@@ -9,7 +9,7 @@ void inicializar_vector(DataVector& data_vector, int cantidad_repeticiones, t_mi
 void generar_vector(DataVector& data_vector) {
    SET_RANDOM_SEED();
 
-    for (int i=0; i<data_vector.tamagno_logico; i++) {
+    for (int i=0; i<*(data_vector.tamagno_logico); i++) {
         data_vector.vector[i] = rand() % (data_vector.valor_maximo + 1);
     }
 }

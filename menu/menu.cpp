@@ -35,7 +35,8 @@ void gestionarOpciones(Opcion opciones[], int cantidad_opciones) {
         if (indice_opcion == -1)
             return;
 
-        opciones[indice_opcion].callback();
+        Opcion* opcion = &opciones[indice_opcion];
+        opcion->callback(opcion->arg_vector, opcion->arg_tam_log_vector);
 
         cout << "Presioná cualquier letra para seguir interactuando con el menú" << endl;
         getch();
