@@ -1,8 +1,10 @@
+#include "globals.hpp"
 #include <windows.h>
 #include "menu/menu.hpp"
 #include "vectores/operaciones.hpp"
+#include "archivos/archivos.hpp"
 
-#define CANTIDAD_OPCIONES 2
+#define PATH_REL_ARCHIVO "archivos/gato.miaw"
 
 t_mio vector_general[TAMAGNO_MAXIMO_VECTOR] = {0};
 int tamagno_logico_vector_general = 0;

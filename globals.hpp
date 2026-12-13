@@ -1,6 +1,11 @@
 #ifndef GLOBALS_AYED_HPP
 #define GLOBALS_AYED_HPP
 
+#define MODO_PRUEBAS_ACTIVADO 1
+#define SEMILLA_RANDOM_PRUEBA 1
+#define SET_RANDOM_SEED() do {MODO_PRUEBAS_ACTIVADO ? srand(SEMILLA_RANDOM_PRUEBA) : srand(time(0)); } while (0)
+#define TAMAGNO_MAXIMO_VECTOR 100
+#define CANTIDAD_OPCIONES 2
 typedef int t_mio;
 
 #endif
